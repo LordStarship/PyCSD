@@ -1,0 +1,19 @@
+{
+    "compilerOptions": {
+        "module": "commonjs",
+        "target": "es2020",
+        "lib": [
+            "ES2021"
+        ],
+        "sourceMap": true,
+        "outDir": "./out",
+        "rootDir": "./src",
+        "strict": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "types": ["node", "vscode"],
+    },
+    "exclude": [
+        "node_modules"
+    ]
+}

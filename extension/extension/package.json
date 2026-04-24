@@ -1,0 +1,64 @@
+{
+  "name": "pycsd",
+  "displayName": "PyCSD",
+  "description": "Real-time Long Method, Long Parameter List, and Large Class detection for Python using a trained Random Forest classifier.",
+  "version": "1.0.1",
+  "publisher": "LordStarship",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/python-code-smell-detector"
+  },
+  "engines": { "vscode": "^1.74.0" },
+  "categories": ["Linters"],
+  "keywords": ["python", "code smell", "refactoring", "linter"],
+  "activationEvents": ["onLanguage:python"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeSmellDetector.analyzeFile",
+        "title": "Code Smell: Analyze Current File"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "codeSmellDetector.analyzeFile",
+          "when": "resourceLangId == python"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "PyCSD",
+      "properties": {
+        "codeSmellDetector.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Python executable to use (e.g. python, python3, or full path)."
+        },
+        "codeSmellDetector.analyzeOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run analysis automatically when a Python file is saved."
+        },
+        "codeSmellDetector.confidenceThreshold": {
+          "type": "number",
+          "default": 0.5,
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Only report smells with confidence at or above this value."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^5.0.0"
+  }
+}

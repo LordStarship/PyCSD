@@ -1,0 +1,4 @@
+Smell,Level,N_total,N_smelly,N_clean,Imbalance_ratio,Precision,Recall,F1
+LongMethod,Function,360,27,333,1:12,0.9643,1.0,0.9818
+LongParameterList,Function,360,63,297,1:4,0.9194,0.9048,0.912
+LargeClass,Class,360,39,321,1:8,0.8919,0.8462,0.8684
